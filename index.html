@@ -1,0 +1,385 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <!-- Header -->
+
+        <header class="header">
+
+            <div>
+                <h1>Expense Tracker</h1>
+                <p>Manage your personal finances</p>
+            </div>
+
+            <input type="month" id="monthFilter">
+
+        </header>
+
+
+        <!-- Dashboard Summary -->
+
+        <section class="summary">
+
+            <div class="summary-card balance-card">
+                <p>Total Balance</p>
+                <h2 id="totalBalance">₹0.00</h2>
+            </div>
+
+            <div class="summary-card income-card">
+                <p>Total Income</p>
+                <h2 id="totalIncome">₹0.00</h2>
+            </div>
+
+            <div class="summary-card expense-card">
+                <p>Total Expenses</p>
+                <h2 id="totalExpense">₹0.00</h2>
+            </div>
+
+            <div class="summary-card savings-card">
+                <p>Savings Rate</p>
+                <h2 id="savingsRate">0%</h2>
+            </div>
+
+        </section>
+
+
+        <!-- Monthly Budget -->
+
+        <section class="panel budget-section">
+
+            <div class="section-header">
+                <h2>Monthly Budget</h2>
+
+                <div class="budget-input">
+                    <input type="number"
+                        id="budgetAmount"
+                        placeholder="Enter budget"
+                        min="1">
+
+                    <button type="button" id="setBudgetBtn">
+                        Set Budget
+                    </button>
+                </div>
+            </div>
+
+            <div class="budget-details">
+                <p>Spent: <strong id="budgetSpent">₹0</strong></p>
+                <p>Budget: <strong id="budgetLimit">₹0</strong></p>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="budgetProgress"></div>
+            </div>
+
+            <div class="budget-details">
+                <p>Remaining: <strong id="remainingBudget">₹0</strong></p>
+                <p id="budgetPercentage">0%</p>
+            </div>
+
+            <p id="budgetWarning" class="budget-warning"></p>
+
+        </section>
+
+
+        <!-- Transaction Form and Analytics -->
+
+        <section class="main-grid">
+
+            <!-- Add Transaction -->
+
+            <div class="panel">
+
+                <h2 id="formTitle">Add Transaction</h2>
+
+                <form id="transactionForm">
+
+                    <div class="form-group">
+
+                        <label>Transaction Type</label>
+
+                        <div class="transaction-type">
+
+                            <label class="type-option income-option">
+                                <input type="radio"
+                                    name="transactionType"
+                                    value="income">
+                                <span>Income</span>
+                            </label>
+
+                            <label class="type-option expense-option">
+                                <input type="radio"
+                                    name="transactionType"
+                                    value="expense"
+                                    checked>
+                                <span>Expense</span>
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="transactionName">Transaction Name</label>
+                        <input type="text"
+                            id="transactionName"
+                            placeholder="Enter transaction name"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="transactionAmount">Amount (₹)</label>
+                        <input type="number"
+                            id="transactionAmount"
+                            placeholder="0.00"
+                            min="0.01"
+                            step="0.01"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="transactionCategory">Category</label>
+
+                        <select id="transactionCategory" required>
+
+                            <option value="">Select Category</option>
+
+                            <optgroup label="Income">
+                                <option value="Salary">Salary</option>
+                                <option value="Freelance">Freelance</option>
+                                <option value="Business">Business</option>
+                                <option value="Investment">Investment</option>
+                            </optgroup>
+
+                            <optgroup label="Expense">
+                                <option value="Food">Food</option>
+                                <option value="Rent">Rent</option>
+                                <option value="Travel">Travel</option>
+                                <option value="Shopping">Shopping</option>
+                                <option value="Medical">Medical</option>
+                                <option value="Education">Education</option>
+                                <option value="Entertainment">Entertainment</option>
+                                <option value="Bills">Bills</option>
+                            </optgroup>
+
+                            <option value="Other">Other</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="transactionDate">Date</label>
+                        <input type="date"
+                            id="transactionDate"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="transactionDescription">
+                            Description (Optional)
+                        </label>
+
+                        <textarea id="transactionDescription"
+                            placeholder="Enter additional information"
+                            rows="3"></textarea>
+                    </div>
+
+                    <div class="form-actions">
+
+                        <button type="submit" id="submitBtn">
+                            Add Transaction
+                        </button>
+
+                        <button type="button"
+                            id="cancelEditBtn"
+                            class="secondary-btn hidden">
+                            Cancel
+                        </button>
+
+                    </div>
+
+                    <p id="formMessage"></p>
+
+                </form>
+
+            </div>
+
+
+            <!-- Analytics -->
+
+            <div class="panel analytics-section">
+
+                <h2>Expense Breakdown</h2>
+
+                <div class="chart-container">
+
+                    <div class="donut-chart" id="expenseChart">
+
+                        <div class="chart-center">
+                            <p>Total Expenses</p>
+                            <h2 id="chartTotal">₹0</h2>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div id="categoryBreakdown" class="category-breakdown">
+
+                    <p class="empty-message">
+                        Add expenses to view your spending breakdown.
+                    </p>
+
+                </div>
+
+                <div class="highest-expense">
+
+                    <p>Highest Spending Category</p>
+                    <h3 id="highestCategory">--</h3>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Transaction History -->
+
+        <section class="panel transaction-section">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>Transaction History</h2>
+                    <p id="transactionCount">0 transactions</p>
+                </div>
+
+                <button type="button"
+                    id="exportBtn"
+                    class="secondary-btn">
+                    Export CSV
+                </button>
+
+            </div>
+
+
+            <!-- Search and Filters -->
+
+            <div class="filters">
+
+                <input type="search"
+                    id="searchInput"
+                    placeholder="Search transactions...">
+
+                <select id="typeFilter">
+                    <option value="all">All Transactions</option>
+                    <option value="income">Income</option>
+                    <option value="expense">Expense</option>
+                </select>
+
+                <select id="categoryFilter">
+                    <option value="all">All Categories</option>
+                    <option value="Salary">Salary</option>
+                    <option value="Freelance">Freelance</option>
+                    <option value="Business">Business</option>
+                    <option value="Investment">Investment</option>
+                    <option value="Food">Food</option>
+                    <option value="Rent">Rent</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Medical">Medical</option>
+                    <option value="Education">Education</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <select id="sortFilter">
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="highest">Highest Amount</option>
+                    <option value="lowest">Lowest Amount</option>
+                </select>
+
+            </div>
+
+
+            <!-- Transaction Table -->
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Transaction</th>
+                            <th>Category</th>
+                            <th>Date</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="transactionList">
+
+                        <!-- Render transactions using JavaScript -->
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- Empty State -->
+
+            <div id="emptyState" class="empty-state">
+
+                <h3>No transactions found</h3>
+                <p>Add your first transaction to get started.</p>
+
+            </div>
+
+
+            <!-- Clear All -->
+
+            <div class="transaction-footer">
+
+                <p id="filteredCount">Showing 0 transactions</p>
+
+                <button type="button"
+                    id="clearAllBtn"
+                    class="danger-btn">
+                    Clear All
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+            <p>Expense Tracker | Personal Finance Dashboard</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
